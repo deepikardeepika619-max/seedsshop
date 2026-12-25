@@ -16,14 +16,5 @@
     "passwordHash": "$2a$10$GY4t9kR95RfUdKSp0.BNbeLeUnEXDTGLgWLRmyxWe/7REd5p7KnMm",
     "role": "user",
     "createdAt": "2026-12-25T04:54:18.099Z"
-  },
-  {
-    "id": "user-1798174459078",
-    "name": "Audit Test User",
-    "email": "audit-1798174458431@seedora.in",
-    "phone": "9988776655",
-    "passwordHash": "$2a$10$fZD.WabQThgQdu1pEpHbSeN6ApnJWtR9CEvhVgp54NWII5VE6iSdK",
-    "role": "user",
-    "createdAt": "2026-12-25T04:54:19.078Z"
   }
 ]

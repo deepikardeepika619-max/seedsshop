@@ -1,5 +1,6 @@
 const TOKEN_KEY = 'seedora_auth_token';
-const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const RAW_API_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE = RAW_API_URL ? `${RAW_API_URL.replace(/\/api$/i, '')}/api` : '/api';
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
@@ -21,7 +22,9 @@ export async function apiRequest(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const response = await fetch(`${API_BASE}${path}`, {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const cleanPath = normalizedPath.replace(/^\/api(?=\/|$)/i, '');
+  const response = await fetch(`${API_BASE}${cleanPath}`, {
     ...options,
     headers,
   });
