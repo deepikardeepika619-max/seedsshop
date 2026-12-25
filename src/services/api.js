@@ -28,6 +28,11 @@ export async function apiRequest(path, options = {}) {
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status >= 500 && !data.error) {
+      throw new Error(
+        'Cannot reach backend server (500). Please make sure the backend is running on port 5000.'
+      );
+    }
     throw new Error(data.error || `Request failed (${response.status})`);
   }
   return data;

@@ -21,6 +21,11 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/enquiries', enquiryRoutes);
 app.use('/api', contentRoutes);
 
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  res.status(500).json({ error: err.message || 'Internal server error' });
+});
+
 await seedInitialData();
 
 if (!process.env.VERCEL) {
