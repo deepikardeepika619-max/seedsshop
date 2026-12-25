@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf } from 'lucide-react';
 
-export default function Hero() {
+export default function Hero({ content }) {
+  const badge = content?.heroBadge || '100% Lab-Tested High Germination Seeds';
+  const title = content?.heroTitle || 'Grow Your Own Green Paradise';
+  const description =
+    content?.heroDescription ||
+    'Discover premium quality seeds for your garden. From heirloom vegetables and juicy fruits to vibrant flowers and aromatic kitchen herbs.';
+
   return (
     <section className="hero">
       <img
@@ -14,13 +20,10 @@ export default function Hero() {
         <div className="hero-content">
           <div className="hero-pill">
             <Leaf size={15} />
-            <span>100% Lab-Tested High Germination Seeds</span>
+            <span>{badge}</span>
           </div>
-          <h1>Grow Your Own Green Paradise</h1>
-          <p>
-            Discover premium quality seeds for your garden. From heirloom vegetables and juicy
-            fruits to vibrant flowers and aromatic kitchen herbs.
-          </p>
+          <h1>{title}</h1>
+          <p>{description}</p>
           <div className="hero-cta-group">
             <Link to="/products" className="btn btn-primary">
               Shop Now <ArrowRight size={18} />

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ENQ-459189",
+    "userId": null,
+    "name": "Meera",
+    "phone": "9876543211",
+    "email": "meera@example.com",
+    "message": "Do you ship organic seeds to Pune?",
+    "status": "Resolved",
+    "staffNote": "Yes, we ship organic seeds pan-India within 4 days.",
+    "createdAt": "2026-12-25T04:54:19.188Z",
+    "updatedAt": "2026-12-25T04:54:19.467Z"
+  }
+]

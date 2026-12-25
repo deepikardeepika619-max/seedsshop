@@ -1,10 +1,10 @@
 import { useMemo, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { CATEGORIES, products } from '../data/products';
+import { CATEGORIES } from '../data/products';
 import ProductCard from '../components/ProductCard';
 
-export default function Products({ onAddToCart, onViewDetails }) {
+export default function Products({ products, onAddToCart, onViewDetails }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') || 'All';
 
@@ -41,7 +41,7 @@ export default function Products({ onAddToCart, onViewDetails }) {
         product.description.toLowerCase().includes(q);
       return matchesCat && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [products, selectedCategory, searchQuery]);
 
   return (
     <>

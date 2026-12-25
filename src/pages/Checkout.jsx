@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
+import { apiRequest } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 export default function Checkout({ cart, onPlaceOrder }) {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [customer, setCustomer] = useState({
     fullName: '',
@@ -17,6 +20,19 @@ export default function Checkout({ cart, onPlaceOrder }) {
   });
 
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setCustomer((prev) => ({
+        ...prev,
+        fullName: prev.fullName || user.name || '',
+        mobile: prev.mobile || user.phone || '',
+        email: prev.email || user.email || '',
+      }));
+    }
+  }, [user]);
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const shipping = subtotal === 0 ? 0 : subtotal >= 499 ? 0 : 49;
@@ -66,23 +82,24 @@ export default function Checkout({ cart, onPlaceOrder }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
-    const orderId = `SED-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
-    const orderData = {
-      orderId,
-      customer,
-      items: cart,
-      subtotal,
-      shipping,
-      total,
-      createdAt: new Date().toISOString(),
-    };
-
-    onPlaceOrder(orderData);
-    navigate('/order-success');
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const res = await apiRequest('/orders', {
+        method: 'POST',
+        body: JSON.stringify({ customer, items: cart }),
+      });
+      onPlaceOrder(res.order);
+      navigate('/order-success');
+    } catch (err) {
+      setSubmitError(err.message || 'Failed to place order. Please ensure backend is running.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const updateField = (field, value) => {
@@ -106,6 +123,8 @@ export default function Checkout({ cart, onPlaceOrder }) {
           <form onSubmit={handleSubmit} className="cart-layout" noValidate>
             <div className="form-card">
               <h2 style={{ fontSize: '1.6rem', marginBottom: 18 }}>Customer Information</h2>
+              {submitError && <div className="alert-error">{submitError}</div>}
+
               <div className="form-grid">
                 <div className="form-group">
                   <label htmlFor="fullName">Customer Full Name *</label>
@@ -250,8 +269,9 @@ export default function Checkout({ cart, onPlaceOrder }) {
                 type="submit"
                 className="btn btn-forest"
                 style={{ width: '100%', marginTop: 20 }}
+                disabled={submitting}
               >
-                PLACE ORDER
+                {submitting ? 'Placing Order...' : 'PLACE ORDER'}
               </button>
 
               <p
@@ -266,7 +286,7 @@ export default function Checkout({ cart, onPlaceOrder }) {
                 }}
               >
                 <ShieldCheck size={15} color="var(--leaf-600)" />
-                Frontend demo order — saved locally in your browser
+                Order saved to Seedora backend server
               </p>
             </aside>
           </form>

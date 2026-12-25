@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { useState, useEffect, useCallback } from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
 import { X, ShoppingBag, CheckCircle2 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -9,12 +9,23 @@ import Contact from './pages/Contact';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
-import { PACKET_SIZES, getPriceForSize } from './data/products';
+import Login from './pages/Login';
+import MyOrders from './pages/MyOrders';
+import AdminPanel from './pages/AdminPanel';
+import {
+  products as fallbackProducts,
+  PACKET_SIZES,
+  getPriceForSize,
+} from './data/products';
+import { apiRequest } from './services/api';
 
 const CART_STORAGE_KEY = 'seedora_cart_v1';
 const ORDER_STORAGE_KEY = 'seedora_last_order_v1';
 
 export default function App() {
+  const [products, setProducts] = useState(fallbackProducts);
+  const [content, setContent] = useState(null);
+
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -36,6 +47,33 @@ export default function App() {
   const [detailProduct, setDetailProduct] = useState(null);
   const [modalSize, setModalSize] = useState('10g');
   const [toast, setToast] = useState('');
+
+  const loadProducts = useCallback(async () => {
+    try {
+      const res = await apiRequest('/products');
+      if (Array.isArray(res.products) && res.products.length > 0) {
+        setProducts(res.products);
+      }
+    } catch {
+      // Fallback to static products if backend is not started yet
+    }
+  }, []);
+
+  const loadContent = useCallback(async () => {
+    try {
+      const res = await apiRequest('/content');
+      if (res.content) {
+        setContent(res.content);
+      }
+    } catch {
+      // Fallback to default content in components
+    }
+  }, []);
+
+  useEffect(() => {
+    loadProducts();
+    loadContent();
+  }, [loadProducts, loadContent]);
 
   useEffect(() => {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
@@ -97,7 +135,7 @@ export default function App() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Navbar cartCount={cartCount} />
+      <Navbar cartCount={cartCount} announcement={content?.announcement} />
 
       <main style={{ flex: 1 }}>
         <Routes>
@@ -105,6 +143,8 @@ export default function App() {
             path="/"
             element={
               <Home
+                products={products}
+                content={content}
                 onAddToCart={handleAddToCart}
                 onViewDetails={(p) => {
                   setModalSize('10g');
@@ -117,6 +157,7 @@ export default function App() {
             path="/products"
             element={
               <Products
+                products={products}
                 onAddToCart={handleAddToCart}
                 onViewDetails={(p) => {
                   setModalSize('10g');
@@ -125,7 +166,7 @@ export default function App() {
               />
             }
           />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact" element={<Contact content={content} />} />
           <Route
             path="/cart"
             element={
@@ -144,10 +185,44 @@ export default function App() {
             path="/order-success"
             element={<OrderSuccess lastOrder={lastOrder} />}
           />
+          <Route path="/login" element={<Login />} />
+          <Route path="/my-orders" element={<MyOrders />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminPanel
+                products={products}
+                content={content}
+                onRefreshProducts={loadProducts}
+                onRefreshContent={loadContent}
+              />
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <section className="section">
+                <div className="container" style={{ maxWidth: 520, textAlign: 'center' }}>
+                  <div className="form-card">
+                    <div className="section-eyebrow">Error 404</div>
+                    <h1 style={{ fontSize: '2rem', color: 'var(--forest-900)', marginBottom: 10 }}>
+                      Page Not Found
+                    </h1>
+                    <p style={{ color: 'var(--text-muted)', marginBottom: 20 }}>
+                      The page you are looking for does not exist or has been moved.
+                    </p>
+                    <Link to="/" className="btn btn-forest">
+                      Back to Home
+                    </Link>
+                  </div>
+                </div>
+              </section>
+            }
+          />
         </Routes>
       </main>
 
-      <Footer />
+      <Footer content={content} />
 
       {detailProduct && (
         <div

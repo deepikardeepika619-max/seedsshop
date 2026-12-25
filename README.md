@@ -1,16 +1,25 @@
 # SEEDORA – The Green Seed Store
 
-A modern, responsive React + Vite e-commerce storefront for organic, heirloom, and gardening seeds.
+A full-stack React + Vite + Node.js/Express e-commerce storefront for organic, heirloom, and gardening seeds.
 
 ## Features
 - **6 Seed Categories**: Vegetable Seeds, Fruit Seeds, Flower Seeds, Herb Seeds, Organic Seeds, and Gardening Seeds.
-- **20 Curated Products**: High-resolution photography, packet size selection (`10g`, `25g`, `50g`, `100g`), quantity controls, and quick-view details modal.
-- **Persistent Shopping Cart**: Saved in `localStorage` with live quantity updates, item removal, and automatic shipping/total calculation.
-- **Checkout & Order Confirmation**: Indian mobile number & PIN code validation, complete order summary, and localStorage-backed demo order confirmation.
+- **Role-Based Auth (`backend/routes/authRoutes.js`)**:
+  - **Customer Account**: `user@seedora.in` / `SeedoraUser@123` (plus self-registration at `/login`) — place orders, submit enquiries, and track orders at `/my-orders`.
+  - **Staff Admin Account**: `staff@seedora.in` / `SeedoraStaff@123` — access `/admin` to manage orders, customer enquiries, storefront content, and seed catalog products.
+- **Node.js Backend (`backend/`)**: REST API with JSON file persistence in `backend/data/`.
 
-## Getting Started
+## Running Backend & Frontend
 
-```bash
+1. **Start Backend (port 5000):**
+```powershell
+cd seedora-seed-shop\backend
+npm install
+npm start
+```
+
+2. **Start Frontend (Vite dev server):**
+```powershell
 cd seedora-seed-shop
 npm install
 npm run dev

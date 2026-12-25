@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { MapPin, Phone, Mail, Clock, CheckCircle2 } from 'lucide-react';
+import { apiRequest } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
-export default function Contact() {
+export default function Contact({ content }) {
+  const { user } = useAuth();
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -9,12 +12,44 @@ export default function Contact() {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    if (user) {
+      setForm((prev) => ({
+        ...prev,
+        name: prev.name || user.name || '',
+        phone: prev.phone || user.phone || '',
+        email: prev.email || user.email || '',
+      }));
+    }
+  }, [user]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim() || !form.message.trim()) return;
-    setSubmitted(true);
-    setForm({ name: '', phone: '', email: '', message: '' });
+
+    setSubmitting(true);
+    setError('');
+    setSubmitted(false);
+    try {
+      await apiRequest('/enquiries', {
+        method: 'POST',
+        body: JSON.stringify(form),
+      });
+      setSubmitted(true);
+      setForm({
+        name: user?.name || '',
+        phone: user?.phone || '',
+        email: user?.email || '',
+        message: '',
+      });
+    } catch (err) {
+      setError(err.message || 'Could not submit enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -37,23 +72,15 @@ export default function Contact() {
               </p>
 
               {submitted && (
-                <div
-                  style={{
-                    background: 'var(--leaf-100)',
-                    color: 'var(--forest-800)',
-                    padding: '14px 16px',
-                    borderRadius: 12,
-                    marginBottom: 20,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    fontWeight: 600,
-                  }}
-                >
+                <div className="alert-success">
                   <CheckCircle2 size={20} />
-                  <span>Thank you! Your message has been received. We will reply shortly.</span>
+                  <span>
+                    Thank you! Your enquiry has been saved and assigned to our staff team.
+                  </span>
                 </div>
               )}
+
+              {error && <div className="alert-error">{error}</div>}
 
               <form onSubmit={handleSubmit} className="form-grid">
                 <div className="form-group">
@@ -104,8 +131,8 @@ export default function Contact() {
                 </div>
 
                 <div className="form-group full">
-                  <button type="submit" className="btn btn-forest">
-                    Submit Message
+                  <button type="submit" className="btn btn-forest" disabled={submitting}>
+                    {submitting ? 'Submitting...' : 'Submit Enquiry'}
                   </button>
                 </div>
               </form>
@@ -125,7 +152,8 @@ export default function Contact() {
                   <div>
                     <strong>Address</strong>
                     <p style={{ color: '#cbd5cf', fontSize: '0.9rem' }}>
-                      42 Botanical Lane, Lalbagh Road, Bengaluru, Karnataka 560004
+                      {content?.storeAddress ||
+                        '42 Botanical Lane, Lalbagh Road, Bengaluru, Karnataka 560004'}
                     </p>
                   </div>
                 </div>
@@ -134,7 +162,9 @@ export default function Contact() {
                   <Phone size={20} color="#52b788" style={{ flexShrink: 0 }} />
                   <div>
                     <strong>Phone</strong>
-                    <p style={{ color: '#cbd5cf', fontSize: '0.9rem' }}>+91 98765 43210</p>
+                    <p style={{ color: '#cbd5cf', fontSize: '0.9rem' }}>
+                      {content?.storePhone || '+91 98765 43210'}
+                    </p>
                   </div>
                 </div>
 
@@ -142,7 +172,9 @@ export default function Contact() {
                   <Mail size={20} color="#52b788" style={{ flexShrink: 0 }} />
                   <div>
                     <strong>Email</strong>
-                    <p style={{ color: '#cbd5cf', fontSize: '0.9rem' }}>care@seedora.in</p>
+                    <p style={{ color: '#cbd5cf', fontSize: '0.9rem' }}>
+                      {content?.storeEmail || 'care@seedora.in'}
+                    </p>
                   </div>
                 </div>
 
@@ -151,7 +183,7 @@ export default function Contact() {
                   <div>
                     <strong>Store Hours</strong>
                     <p style={{ color: '#cbd5cf', fontSize: '0.9rem' }}>
-                      Mon – Sat: 9:00 AM – 7:00 PM IST
+                      {content?.storeHours || 'Mon – Sat: 9:00 AM – 7:00 PM IST'}
                     </p>
                   </div>
                 </div>

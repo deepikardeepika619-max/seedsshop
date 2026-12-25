@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 export default function OrderSuccess({ lastOrder }) {
+  const { user } = useAuth();
+
   if (!lastOrder) {
     return (
       <section className="section">
@@ -9,7 +12,7 @@ export default function OrderSuccess({ lastOrder }) {
           <div className="form-card">
             <h2 style={{ fontSize: '1.7rem', marginBottom: 10 }}>No recent order found</h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: 20 }}>
-              Start shopping to place a demo seed order with Seedora.
+              Start shopping to place a seed order with Seedora.
             </p>
             <Link to="/products" className="btn btn-forest">
               Explore Seeds
@@ -20,7 +23,7 @@ export default function OrderSuccess({ lastOrder }) {
     );
   }
 
-  const { orderId, customer, items, total } = lastOrder;
+  const { orderId, customer, items, total, status } = lastOrder;
 
   return (
     <section className="section">
@@ -35,7 +38,8 @@ export default function OrderSuccess({ lastOrder }) {
             Thank you for shopping with Seedora!
           </h1>
           <p style={{ color: 'var(--text-muted)', marginBottom: 18 }}>
-            Hi <strong>{customer.fullName}</strong>, your demo order has been recorded.
+            Hi <strong>{customer.fullName}</strong>, your order has been saved to our server with
+            status <strong>{status || 'Pending'}</strong>.
           </p>
 
           <div
@@ -51,12 +55,6 @@ export default function OrderSuccess({ lastOrder }) {
             }}
           >
             Order ID: {orderId}
-          </div>
-
-          <div className="demo-notice">
-            <strong>Demo Notice:</strong> This is a working frontend order demo saved locally in
-            your browser&apos;s <code>localStorage</code>. No real payment or physical delivery has
-            been processed.
           </div>
 
           <div style={{ textAlign: 'left', marginTop: 24 }}>
@@ -112,9 +110,16 @@ export default function OrderSuccess({ lastOrder }) {
             </p>
           </div>
 
-          <Link to="/products" className="btn btn-forest">
-            Continue Shopping <ArrowRight size={17} />
-          </Link>
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            {user?.role === 'user' && (
+              <Link to="/my-orders" className="btn btn-outline-dark">
+                Track My Orders
+              </Link>
+            )}
+            <Link to="/products" className="btn btn-forest">
+              Continue Shopping <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Sprout, Mail, Phone, MapPin } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ content }) {
   return (
     <footer className="footer">
       <div className="container">
@@ -33,6 +33,7 @@ export default function Footer() {
               <li><Link to="/products">All Seeds</Link></li>
               <li><Link to="/cart">Shopping Cart</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
+              <li><Link to="/login">Customer / Staff Login</Link></li>
             </ul>
           </div>
 
@@ -52,15 +53,15 @@ export default function Footer() {
             <ul className="footer-links">
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MapPin size={15} color="#52b788" />
-                <span>42 Botanical Lane, Bengaluru 560004</span>
+                <span>{content?.storeAddress || '42 Botanical Lane, Bengaluru 560004'}</span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Phone size={15} color="#52b788" />
-                <span>+91 98765 43210</span>
+                <span>{content?.storePhone || '+91 98765 43210'}</span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Mail size={15} color="#52b788" />
-                <span>care@seedora.in</span>
+                <span>{content?.storeEmail || 'care@seedora.in'}</span>
               </li>
             </ul>
           </div>

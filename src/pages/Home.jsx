@@ -3,7 +3,6 @@ import { Award, Leaf, ShoppingBag, Headphones, ArrowRight } from 'lucide-react';
 import Hero from '../components/Hero';
 import CategorySection from '../components/CategorySection';
 import ProductCard from '../components/ProductCard';
-import { products } from '../data/products';
 
 const BENEFITS = [
   {
@@ -28,12 +27,12 @@ const BENEFITS = [
   },
 ];
 
-export default function Home({ onAddToCart, onViewDetails }) {
+export default function Home({ products, content, onAddToCart, onViewDetails }) {
   const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
 
   return (
     <>
-      <Hero />
+      <Hero content={content} />
 
       <CategorySection />
 

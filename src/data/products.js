@@ -24,7 +24,7 @@ export const products = [
     name: 'Heirloom Roma Tomato Seeds',
     category: 'Vegetable Seeds',
     description:
-      'High-germination determinant tomato variety producing firm,肉-rich crimson fruits ideal for Indian home gardens and sauces.',
+      'High-germination determinant tomato variety producing firm, flesh-rich crimson fruits ideal for Indian home gardens and sauces.',
     basePrice: 89,
     rating: 4.8,
     reviews: 214,
@@ -154,7 +154,7 @@ export const products = [
     name: 'Golden Honey Muskmelon Seeds',
     category: 'Fruit Seeds',
     description:
-      'Fragrant, netted-skin cantaloupe withjuicy honey-sweet orange flesh. High sugar content and reliable yield.',
+      'Fragrant, netted-skin cantaloupe with juicy honey-sweet orange flesh. High sugar content and reliable yield.',
     basePrice: 109,
     rating: 4.6,
     reviews: 92,
@@ -213,7 +213,7 @@ export const products = [
     season: 'Summer & Monsoon',
     sowingDepth: '0.5 cm',
     image:
-      'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'flower-rose',

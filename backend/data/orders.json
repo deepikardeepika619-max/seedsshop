@@ -1,0 +1,66 @@
+[
+  {
+    "orderId": "SED-459476-662",
+    "userId": null,
+    "userEmail": null,
+    "customer": {
+      "fullName": "Guest Buyer",
+      "mobile": "9123456789",
+      "email": "",
+      "address": "88 Park St",
+      "city": "Chennai",
+      "district": "Chennai",
+      "state": "Tamil Nadu",
+      "pinCode": "600001"
+    },
+    "items": [
+      {
+        "key": "veg-spinach__10g",
+        "id": "veg-spinach",
+        "name": "Desi Palak (Spinach) Seeds",
+        "image": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80",
+        "size": "10g",
+        "price": 59,
+        "quantity": 1
+      }
+    ],
+    "subtotal": 59,
+    "shipping": 49,
+    "total": 108,
+    "status": "Pending",
+    "createdAt": "2026-12-25T04:54:19.476Z",
+    "updatedAt": "2026-12-25T04:54:19.476Z"
+  },
+  {
+    "orderId": "SED-459168-477",
+    "userId": "user-1",
+    "userEmail": "user@seedora.in",
+    "customer": {
+      "fullName": "Aarav Patel",
+      "mobile": "9876501234",
+      "email": "user@seedora.in",
+      "address": "12 Garden Road",
+      "city": "Bengaluru",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "pinCode": "560004"
+    },
+    "items": [
+      {
+        "key": "veg-tomato__50g",
+        "id": "veg-tomato",
+        "name": "Heirloom Roma Tomato Seeds",
+        "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+        "size": "50g",
+        "price": 338,
+        "quantity": 2
+      }
+    ],
+    "subtotal": 676,
+    "shipping": 0,
+    "total": 676,
+    "status": "Delivered",
+    "createdAt": "2026-12-25T04:54:19.169Z",
+    "updatedAt": "2026-12-25T04:54:19.445Z"
+  }
+]
