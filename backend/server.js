@@ -23,6 +23,10 @@ app.use('/api', contentRoutes);
 
 await seedInitialData();
 
-app.listen(PORT, () => {
-  console.log(`SEEDORA backend running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`SEEDORA backend running at http://localhost:${PORT}`);
+  });
+}
+
+export default app;
